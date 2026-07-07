@@ -63,7 +63,7 @@ void main() {
       final icon = data['icon'] as Map<String, dynamic>;
       if (icon['iconType'] == 'fa') {
         buffer.write(
-          ' icon: FontAwesomeIcons.${_kebabToCamelCase(icon['value'])}',
+          ' icon: FontAwesomeIcons.${_kebabToCamelCase(icon['value'])}.data',
         );
         buffer.write(',');
       } else if (icon['iconType'] == 'bootstrap') {
@@ -91,7 +91,7 @@ void main() {
         final icon = m['icon'] as Map<String, dynamic>;
         if (icon['iconType'] == 'fa') {
           buffer.write(
-            ', icon: FontAwesomeIcons.${_kebabToCamelCase(icon['value'])}',
+            ', icon: FontAwesomeIcons.${_kebabToCamelCase(icon['value'])}.data',
           );
           buffer.write(',');
         } else if (icon['iconType'] == 'bootstrap') {
