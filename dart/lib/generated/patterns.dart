@@ -173,7 +173,7 @@ final Map<String, Profile> defaultProfiles = {
     name: 'linktree',
     title: 'Linktree',
     hint: 'username',
-    matches: [
+ icon: BootstrapIcons.link,    matches: [
       Link(match: '(https?://)?([\\w.]*\\.)?linktr.ee/({PROFILE_ID})/?', group: 3, pattern: 'https://linktr.ee/{PROFILE_ID}'),
       Link(match: '({PROFILE_ID})', group: 1),
     ],
