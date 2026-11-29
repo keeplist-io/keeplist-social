@@ -269,8 +269,8 @@ final Map<String, Profile> defaultProfiles = {
     title: 'Spotify',
     hint: 'username',
  icon: FontAwesomeIcons.spotify.data,    matches: [
-      Link(match: '(https?://)?([\\w.]*\\.)?open.spotify.com/user/({PROFILE_ID})/?', group: 3, pattern: 'https://open.spotify.com/user/{PROFILE_ID}'),
-      Link(match: '({PROFILE_ID})', group: 1),
+      Link(match: '(https?://)?([\\w.]*\\.)?open.spotify.com/user/({PROFILE_ID})/?', group: 3, pattern: 'https://open.spotify.com/user/{PROFILE_ID}', forceStripQuery: true),
+      Link(match: '({PROFILE_ID})', group: 1, forceStripQuery: true),
     ],
   ),
   'stackoverflow': Profile(

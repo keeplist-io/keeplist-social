@@ -13,3 +13,7 @@
 * Added support for FontAwesome icons
 * Added goodreads and letterboxd to the list of supported platforms
 * Updated README
+
+## Unreleased
+
+* Spotify profile links that end in a query string, such as the `?si=...` the Spotify app adds when sharing, are accepted and kept as the plain profile link

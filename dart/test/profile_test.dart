@@ -171,6 +171,20 @@ void main() {
     }
   });
 
+  // keeplist-mobile#1219: a profile link shared from the Spotify app ends in
+  // a tracking query (?si=...). It is accepted and kept as the clean profile
+  // address, as the website profile does with any query string.
+  test('Test Spotify share link', () {
+    profile = 'spotify';
+    profileId = 'gkucmierz';
+    primary = 'https://open.spotify.com/user/$profileId';
+    alternates = [
+      'https://open.spotify.com/user/$profileId?si=4d3f0c1a2b5e4f67',
+      'open.spotify.com/user/$profileId/?si=4d3f0c1a2b5e4f67&nd=1',
+    ];
+    testProfile(profile, profileId, primary, alternates);
+  });
+
   test('Test youtube legacy username', () {
     profile = 'youtube';
     profileId = 'UCpHGx5iSfXZ-7AicGd6IZtg';
