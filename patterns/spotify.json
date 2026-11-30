@@ -4,11 +4,13 @@
     {
       "match": "(https?://)?([\\w.]*\\.)?open.spotify.com/user/({PROFILE_ID})/?",
       "group": 3,
-      "pattern": "https://open.spotify.com/user/{PROFILE_ID}"
+      "pattern": "https://open.spotify.com/user/{PROFILE_ID}",
+      "forceStripQuery": true
     },
     {
       "match": "({PROFILE_ID})",
-      "group": 1
+      "group": 1,
+      "forceStripQuery": true
     }
   ],
   "icon": {

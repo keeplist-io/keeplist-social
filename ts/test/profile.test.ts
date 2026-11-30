@@ -323,6 +323,20 @@ describe('Profile Tests', () => {
     expect(sl.isValid(profile, `https://open.spotify.com/user/${profileId}/`)).toBe(true);
   });
 
+  // keeplist-mobile#1219: a profile link shared from the Spotify app ends in
+  // a tracking query (?si=...). It is accepted and kept as the clean profile
+  // address, as the website profile does with any query string.
+  test('Test Spotify share link', () => {
+    const profile = 'spotify';
+    const profileId = 'gkucmierz';
+    const primary = `https://open.spotify.com/user/${profileId}`;
+    const alternates = [
+      `https://open.spotify.com/user/${profileId}?si=4d3f0c1a2b5e4f67`,
+      `open.spotify.com/user/${profileId}/?si=4d3f0c1a2b5e4f67&nd=1`,
+    ];
+    testProfile(profile, profileId, primary, alternates);
+  });
+
   test('Test Behance URL variations', () => {
     const profile = 'behance';
     const profileId = 'grzegorzkumierz';
